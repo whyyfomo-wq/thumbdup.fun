@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090909">
+  <meta name="description" content="$👍 — the cat that only knows one thing: good vibes. Meet the thumbs-up cat community.">
+  <meta property="og:title" content="$👍 — The Thumbs Up Cat">
+  <meta property="og:description" content="Good vibes, big thumbs, and a community that never stops.">
+  <meta property="og:image" content="assets/hero-cat.png">
+  <title>$👍 — The Thumbs Up Cat</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#090909;--panel:#121212;--panel2:#191714;--text:#f8f6f1;--muted:#aaa49a;--orange:#ff8a24;--gold:#ffd36b;--line:rgba(255,255,255,.1);--glow:rgba(255,138,36,.22)}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:"Space Grotesk",sans-serif;overflow-x:hidden}
+    body:before{content:"";position:fixed;inset:0;z-index:-2;background:linear-gradient(90deg,rgba(7,7,7,.97),rgba(7,7,7,.88) 50%,rgba(7,7,7,.96)),url("assets/hero-cat.png") center/cover fixed;opacity:.25}
+    body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 78% 15%,rgba(255,138,36,.11),transparent 38%),radial-gradient(ellipse at 12% 65%,rgba(255,211,107,.06),transparent 35%)}
+    a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}.wrap{width:min(1160px,calc(100% - 44px));margin:auto}
+    .nav{height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);position:relative;z-index:10}
+    .brand{display:flex;align-items:center;gap:11px;font-size:21px;font-weight:700;letter-spacing:-1px}.brand-mark{width:42px;height:42px;border-radius:14px;overflow:hidden;border:1px solid rgba(255,211,107,.5);box-shadow:0 0 24px var(--glow)}.brand-mark img{width:100%;height:100%;object-fit:cover}
+    .navlinks{display:flex;gap:29px;color:#c9c4bb;font-size:13px}.navlinks a:hover{color:var(--gold)}.nav-actions{display:flex;gap:10px;align-items:center}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:1px solid var(--line);border-radius:12px;padding:13px 18px;font-weight:700;font-size:12px;letter-spacing:.04em;transition:.25s;white-space:nowrap}
+    .btn:hover{transform:translateY(-3px);border-color:rgba(255,211,107,.65);box-shadow:0 10px 30px rgba(0,0,0,.25)}
+    .btn-primary{background:linear-gradient(135deg,#ffb347,#ff8423);border-color:transparent;color:#17100a;box-shadow:0 8px 28px rgba(255,138,36,.2)}
+    .btn-ghost{background:rgba(255,255,255,.045);backdrop-filter:blur(12px)}.btn-small{padding:10px 14px}
+    .menu-btn{display:none;background:transparent;color:white;border:1px solid var(--line);border-radius:10px;padding:9px 12px}
+    .hero{min-height:690px;display:grid;grid-template-columns:1.03fr .97fr;align-items:center;gap:28px;padding:72px 0 82px;position:relative}
+    .eyebrow{display:inline-flex;align-items:center;gap:9px;border:1px solid rgba(255,211,107,.28);background:rgba(255,211,107,.07);border-radius:99px;padding:8px 13px;color:var(--gold);font:11px "DM Mono",monospace;letter-spacing:.09em;text-transform:uppercase}
+    .dot{width:7px;height:7px;border-radius:50%;background:#9ce58c;box-shadow:0 0 12px #9ce58c}
+    h1{font-size:clamp(76px,12vw,150px);line-height:.83;letter-spacing:-.105em;margin:28px 0 23px;font-weight:700}
+    h1 span{color:var(--orange);text-shadow:0 0 55px rgba(255,138,36,.22)}
+    .hero h2{font-size:clamp(20px,2.4vw,29px);line-height:1.16;letter-spacing:-.055em;max-width:540px;margin:0 0 14px}
+    .hero p{color:var(--muted);line-height:1.75;max-width:470px;font-size:15px;margin:0 0 28px}
+    .hero-buttons{display:flex;gap:11px;flex-wrap:wrap}.tiny-note{font:10px "DM Mono",monospace;color:#77736b;margin-top:22px}
+    .hero-art{position:relative;display:flex;align-items:center;justify-content:center;min-height:490px}
+    .hero-orbit{position:absolute;width:min(480px,95%);aspect-ratio:1;border:1px solid rgba(255,211,107,.15);border-radius:50%;box-shadow:0 0 100px rgba(255,138,36,.08),inset 0 0 80px rgba(255,138,36,.06);animation:orbit 18s linear infinite}
+    .hero-orbit:before,.hero-orbit:after{content:"";position:absolute;width:12px;height:12px;background:var(--gold);border-radius:50%;box-shadow:0 0 24px var(--gold)}.hero-orbit:before{top:14%;left:18%}.hero-orbit:after{bottom:17%;right:10%;background:var(--orange);box-shadow:0 0 24px var(--orange)}
+    .hero-photo{width:min(410px,88%);aspect-ratio:1;object-fit:cover;border-radius:34px;border:1px solid rgba(255,211,107,.35);box-shadow:0 30px 100px rgba(0,0,0,.55),0 0 65px rgba(255,138,36,.16);transform:rotate(2deg);animation:float 5s ease-in-out infinite}
+    .float-tag{position:absolute;z-index:2;border:1px solid rgba(255,255,255,.13);background:rgba(18,18,18,.76);backdrop-filter:blur(14px);padding:12px 15px;border-radius:14px;font:11px "DM Mono",monospace;box-shadow:0 12px 40px #0008}.tag-top{top:14%;right:1%}.tag-bottom{bottom:13%;left:1%}.tag-top b,.tag-bottom b{color:var(--gold)}
+    .ticker{overflow:hidden;border-block:1px solid var(--line);background:rgba(255,255,255,.025);padding:15px 0}.ticker-track{display:flex;gap:35px;width:max-content;animation:marquee 28s linear infinite;font:11px "DM Mono",monospace;color:#d4cfc6;letter-spacing:.13em}.ticker span{color:var(--orange)}
+    section{padding:105px 0}.section-head{display:flex;align-items:end;justify-content:space-between;gap:25px;margin-bottom:38px}.kicker{font:11px "DM Mono",monospace;color:var(--orange);letter-spacing:.15em;text-transform:uppercase}.section-title{font-size:clamp(36px,6vw,62px);letter-spacing:-.075em;line-height:.98;margin:12px 0 0}.section-copy{color:var(--muted);line-height:1.7;max-width:390px;font-size:14px}
+    .glass{background:linear-gradient(145deg,rgba(255,255,255,.075),rgba(255,255,255,.025));border:1px solid var(--line);backdrop-filter:blur(18px);border-radius:22px}
+    .token-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}.token-card{padding:22px;min-height:155px;position:relative;overflow:hidden}.token-card:after{content:"";position:absolute;width:110px;height:110px;border-radius:50%;background:var(--glow);filter:blur(35px);right:-35px;bottom:-45px}.token-card small{font:10px "DM Mono",monospace;color:#888178;text-transform:uppercase;letter-spacing:.12em}.token-card strong{display:block;font-size:21px;margin-top:16px;letter-spacing:-.04em}.token-card .symbol{color:var(--gold);font-size:32px}.contract{margin-top:14px;padding:22px;display:flex;align-items:center;justify-content:space-between;gap:20px}.contract-label{font:10px "DM Mono",monospace;color:#8f8980;letter-spacing:.12em}.contract-code{font:12px "DM Mono",monospace;color:#f4dfb3;word-break:break-all;margin-top:8px}
+    .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.step{padding:26px;min-height:220px}.step-no{font:12px "DM Mono",monospace;color:var(--orange)}.step h3{font-size:22px;letter-spacing:-.05em;margin:34px 0 9px}.step p{font-size:13px;line-height:1.7;color:var(--muted);margin:0}
+    .gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}.gallery-item{position:relative;overflow:hidden;border-radius:18px;border:1px solid var(--line);aspect-ratio:1;background:#17130f;padding:0}.gallery-item img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .55s,filter .4s}.gallery-item:hover img{transform:scale(1.08);filter:saturate(1.15)}.gallery-item:after{content:"↗";position:absolute;right:12px;bottom:12px;background:#090909bb;border:1px solid #ffffff30;border-radius:9px;padding:7px 10px;color:white;opacity:0;transition:.25s}.gallery-item:hover:after{opacity:1}
+    .about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:42px;align-items:center}.about-photo{width:100%;max-height:480px;object-fit:cover;border-radius:24px;border:1px solid rgba(255,211,107,.25);box-shadow:0 30px 70px #0008}.about-text p{color:var(--muted);line-height:1.85;font-size:15px}.pill-row{display:flex;flex-wrap:wrap;gap:9px;margin-top:25px}.pill{font:10px "DM Mono",monospace;color:#e9d4aa;border:1px solid rgba(255,211,107,.22);border-radius:99px;padding:9px 12px;background:#ffd36b0a}
+    .community{padding:60px 30px;text-align:center;position:relative;overflow:hidden;background:radial-gradient(ellipse at center,rgba(255,138,36,.16),transparent 65%),#13110f}.community h2{font-size:clamp(36px,6vw,68px);letter-spacing:-.075em;line-height:.98;max-width:800px;margin:16px auto}.community p{color:var(--muted);margin:16px auto 26px;max-width:500px;line-height:1.7;font-size:14px}.community-actions{display:flex;justify-content:center;gap:11px;flex-wrap:wrap}
+    footer{padding:35px 0 28px;border-top:1px solid var(--line)}.footer-top{display:flex;justify-content:space-between;align-items:center;gap:25px;padding-bottom:25px}.footer-links{display:flex;gap:20px;color:#aaa49a;font-size:12px}.footer-bottom{border-top:1px solid var(--line);padding-top:20px;display:flex;justify-content:space-between;gap:20px;color:#77736b;font-size:10px;line-height:1.6}.disclaimer{max-width:650px}
+    .lightbox{position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:50;display:none;align-items:center;justify-content:center;padding:25px;backdrop-filter:blur(10px)}.lightbox.open{display:flex}.lightbox img{max-width:min(88vw,780px);max-height:85vh;object-fit:contain;border-radius:18px;box-shadow:0 20px 80px #000}.lightbox button{position:absolute;top:22px;right:25px;background:#ffffff18;color:white;border:1px solid #ffffff33;border-radius:12px;padding:10px 14px}
+    .toast{position:fixed;bottom:25px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#f8d27a;color:#18110a;padding:12px 18px;border-radius:12px;font-size:12px;font-weight:700;z-index:60;transition:.3s;box-shadow:0 10px 40px #0008}.toast.show{opacity:1;transform:translate(-50%,0)}
+    @keyframes float{0%,100%{transform:translateY(0) rotate(2deg)}50%{transform:translateY(-14px) rotate(-1deg)}}@keyframes orbit{to{transform:rotate(360deg)}}@keyframes marquee{to{transform:translateX(-50%)}}@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+    .hero-copy>*{animation:fadeUp .7s both}.hero-copy>*:nth-child(2){animation-delay:.08s}.hero-copy>*:nth-child(3){animation-delay:.16s}.hero-copy>*:nth-child(4){animation-delay:.24s}
+    @media(max-width:850px){.navlinks{display:none;position:absolute;top:75px;left:0;right:0;padding:20px;background:#111;border:1px solid var(--line);border-radius:15px;flex-direction:column;gap:18px}.navlinks.open{display:flex}.menu-btn{display:block}.nav-actions .btn-ghost{display:none}.hero{grid-template-columns:1fr;padding-top:70px;text-align:center}.hero-copy{display:flex;align-items:center;flex-direction:column}.hero-art{min-height:420px}.tag-top{right:0}.tag-bottom{left:0}.section-head{align-items:start;flex-direction:column}.token-grid{grid-template-columns:repeat(2,1fr)}.gallery{grid-template-columns:repeat(3,1fr)}.about-grid{grid-template-columns:1fr}.about-photo{max-height:380px}.steps{grid-template-columns:1fr}.step{min-height:170px}.step h3{margin-top:20px}}
+    @media(max-width:520px){.wrap{width:min(100% - 30px,1160px)}.nav{height:70px}.brand{font-size:18px}.brand-mark{width:36px;height:36px}.nav-actions .btn-primary{padding:10px 12px;font-size:10px}.hero{min-height:auto;padding:60px 0 50px}.hero-art{min-height:340px}.hero-photo{width:78%;border-radius:25px}.hero-orbit{width:88%}.float-tag{font-size:9px;padding:9px 10px}.tag-top{top:10%}.tag-bottom{bottom:9%}section{padding:75px 0}.token-grid{gap:9px}.token-card{padding:16px;min-height:130px}.token-card strong{font-size:17px}.contract{align-items:flex-start;flex-direction:column}.contract .btn{width:100%}.gallery{grid-template-columns:repeat(2,1fr);gap:9px}.footer-top,.footer-bottom{align-items:flex-start;flex-direction:column}.footer-links{flex-wrap:wrap}.community{padding:45px 18px}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+  </style>
+</head>
+<body>
+  <header class="wrap nav">
+    <a class="brand" href="#home"><span class="brand-mark"><img src="assets/hero-cat.png" alt=""></span><span>$👍</span></a>
+    <nav class="navlinks" id="navlinks"><a href="#about">About</a><a href="#token">Token</a><a href="#how">How it works</a><a href="#gallery">Gallery</a><a href="#community">Community</a></nav>
+    <div class="nav-actions"><a class="btn btn-ghost btn-small" href="#token">TOKEN INFO ↗</a><a class="btn btn-primary btn-small" href="#community">JOIN THE VIBE ↗</a><button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button></div>
+  </header>
+
+  <main>
+    <div class="wrap hero" id="home">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="dot"></span> THE INTERNET'S FAVORITE GOOD VIBE</div>
+        <h1>$<span>👍</span></h1>
+        <h2>THE CAT THAT ONLY KNOWS ONE THING... 👍</h2>
+        <p>Good vibes, big thumbs, and a community that never stops. One legendary cat. One universal signal. A whole lot of positive energy.</p>
+        <div class="hero-buttons"><a class="btn btn-primary" href="#how">EXPLORE $👍 <span>↗</span></a><a class="btn btn-ghost" href="https://x.com/thumbsupdotfun" target="_blank" rel="noopener">FOLLOW ON X ↗</a><button class="btn btn-ghost" data-copy-ca>COPY CA ⧉</button></div>
+        <div class="tiny-note">BUILT ON SOLANA · POWERED BY GOOD VIBES</div>
+      </div>
+      <div class="hero-art">
+        <div class="hero-orbit"></div><div class="float-tag tag-top">MOOD: <b>ALWAYS 👍</b></div><img class="hero-photo" src="assets/hero-cat.png" alt="Orange and white thumbs-up cat wearing a gold star collar"><div class="float-tag tag-bottom">COMMUNITY ENERGY <b>100%</b></div>
+      </div>
+    </div>
+
+    <div class="ticker"><div class="ticker-track"><span>✦</span> GOOD VIBES ONLY <span>✦</span> BIG THUMBS <span>✦</span> ONE CAT ONE COMMUNITY <span>✦</span> SOLANA CULTURE <span>✦</span> GOOD VIBES ONLY <span>✦</span> BIG THUMBS <span>✦</span> ONE CAT ONE COMMUNITY <span>✦</span> SOLANA CULTURE</div></div>
+
+    <section id="about"><div class="wrap about-grid">
+      <img class="about-photo" src="assets/hero-cat.png" alt="The original $👍 thumbs-up cat">
+      <div class="about-text"><div class="kicker">01 / THE STORY</div><h2 class="section-title">WHY $👍?</h2><p>$👍 is more than just a cat. It's a symbol of good vibes, positive energy, and internet culture. No drama, no negativity, just one big thumbs up. Welcome to the family!</p><p>From one iconic paw to a whole timeline full of smiles — this little legend is here to remind the internet to keep it positive.</p><div class="pill-row"><span class="pill">GOOD VIBES</span><span class="pill">CAT CULTURE</span><span class="pill">COMMUNITY FIRST</span><span class="pill">JUST FOR FUN</span></div></div>
+    </div></section>
+
+    <section id="token"><div class="wrap">
+      <div class="section-head"><div><div class="kicker">02 / THE DETAILS</div><h2 class="section-title">TOKEN SNAPSHOT</h2></div><p class="section-copy">The essentials, all in one place. Always double-check the contract address before interacting with any token.</p></div>
+      <div class="token-grid">
+        <div class="glass token-card"><small>Token name</small><strong>Thumbs Up Fun 👍</strong></div>
+        <div class="glass token-card"><small>Symbol</small><strong class="symbol">$👍</strong></div>
+        <div class="glass token-card"><small>Blockchain</small><strong>◎ Solana</strong></div>
+        <div class="glass token-card"><small>Community status</small><strong>Good vibes ✦</strong></div>
+      </div>
+      <div class="glass contract"><div><div class="contract-label">CONTRACT ADDRESS</div><div class="contract-code" id="contractAddress">28XczUtv3RQzVoK55Vnhyceg9URVpTAeqz9RjUfmpump</div></div><button class="btn btn-primary" data-copy-ca>COPY CONTRACT ADDRESS ⧉</button></div>
+    </div></section>
+
+    <section id="how"><div class="wrap">
+      <div class="section-head"><div><div class="kicker">03 / GET TO KNOW IT</div><h2 class="section-title">HOW IT WORKS</h2></div><p class="section-copy">A simple overview of the usual Solana token flow. This page does not connect to a wallet or execute transactions.</p></div>
+      <div class="steps">
+        <article class="glass step"><div class="step-no">STEP 01 — WALLET</div><h3>Explore the ecosystem</h3><p>Learn what a compatible Solana wallet is and how to keep your account credentials private and secure.</p></article>
+        <article class="glass step"><div class="step-no">STEP 02 — LEARN</div><h3>Understand the risks</h3><p>Research fees, volatility, token details, and the possibility of losing money before making any financial decisions.</p></article>
+        <article class="glass step"><div class="step-no">STEP 03 — VERIFY</div><h3>Check official info</h3><p>Verify the contract address and official project links independently. Never trust unsolicited messages or promises of returns.</p></article>
+      </div>
+    </div></section>
+
+    <section id="gallery"><div class="wrap">
+      <div class="section-head"><div><div class="kicker">04 / THE CATVERSE</div><h2 class="section-title">THUMBS UP GALLERY</h2></div><p class="section-copy">A little collection of big moods. Tap any image to see it up close.</p></div>
+      <div class="gallery">
+        <button class="gallery-item" aria-label="Open Santa cat"><img src="assets/santa-candy-cane.png" alt="Cat in a Santa hat holding a candy cane"></button>
+        <button class="gallery-item" aria-label="Open reindeer cat"><img src="assets/reindeer-lights.png" alt="Cat wearing reindeer antlers and festive lights"></button>
+        <button class="gallery-item" aria-label="Open snowman cat"><img src="assets/snowman.png" alt="Cat with a snowman"></button>
+        <button class="gallery-item" aria-label="Open gift cat"><img src="assets/holiday-gift.png" alt="Cat with Christmas gift"></button>
+        <button class="gallery-item" aria-label="Open Shrek cat"><img src="assets/shrek-cat.png" alt="Cat dressed as a green ogre"></button>
+        <button class="gallery-item" aria-label="Open cartoon cat"><img src="assets/homer-cat.png" alt="Cat in a yellow cartoon character costume"></button>
+        <button class="gallery-item" aria-label="Open frog cat"><img src="assets/frog-cat.png" alt="Cat dressed as a frog"></button>
+        <button class="gallery-item" aria-label="Open Stitch cat"><img src="assets/stitch-cat.png" alt="Cat in a blue alien costume"></button>
+        <button class="gallery-item" aria-label="Open rose cat"><img src="assets/rose-cat.png" alt="Cat holding a rose"></button>
+        <button class="gallery-item" aria-label="Open good vibes cat"><img src="assets/good-vibes.png" alt="Cat in a glowing green good vibes scene"></button>
+        <button class="gallery-item" aria-label="Open meme cat"><img src="assets/explosion-meme.png" alt="Thumbs-up cat in a dramatic meme scene"></button>
+        <button class="gallery-item" aria-label="Open yellow suit cat"><img src="assets/yellow-suit.png" alt="Cat in a yellow costume giving thumbs up"></button>
+        <button class="gallery-item" aria-label="Open diamond cat"><img src="assets/diamond-cat.png" alt="Cat wearing sparkling sunglasses and jewelry"></button>
+      </div>
+    </div></section>
+
+    <section id="community"><div class="wrap"><div class="glass community">
+      <div class="kicker">05 / COME SAY HI</div><h2>ONE CAT. ONE COMMUNITY.<br><span style="color:var(--orange)">ONE BIG THUMBS UP.</span></h2>
+      <p>Good people, silly memes, and positive energy. Find the community and help spread the thumbs-up spirit.</p>
+      <div class="community-actions"><a class="btn btn-primary" href="https://x.com/thumbsupdotfun" target="_blank" rel="noopener">FOLLOW US ON X ↗</a><button class="btn btn-ghost" data-copy-ca>COPY CA ⧉</button></div>
+    </div></div></section>
+  </main>
+
+  <footer><div class="wrap">
+    <div class="footer-top"><a class="brand" href="#home"><span class="brand-mark"><img src="assets/hero-cat.png" alt=""></span><span>$👍</span></a><div class="footer-links"><a href="#about">About</a><a href="#token">Token info</a><a href="#gallery">Gallery</a><a href="https://x.com/thumbsupdotfun" target="_blank" rel="noopener">X / Twitter ↗</a></div></div>
+    <div class="footer-bottom"><span>© 2026 $👍. MADE WITH POSITIVE ENERGY.</span><span class="disclaimer">Disclaimer: $👍 is a meme token created for entertainment and community purposes. No guaranteed returns. Crypto assets are volatile and involve risk. This website is informational only and is not financial advice.</span></div>
+  </div></footer>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Gallery image"><button id="closeLightbox" aria-label="Close image">✕ CLOSE</button><img id="lightboxImg" src="" alt=""></div>
+  <div class="toast" id="toast" role="status">Copied!</div>
+  <script>
+    // EDIT THESE SETTINGS when official project links are ready.
+    const SITE_CONFIG = {
+      contractAddress: "28XczUtv3RQzVoK55Vnhyceg9URVpTAeqz9RjUfmpump",
+      xUrl: "https://x.com/thumbsupdotfun",
+      // Add a verified official destination here if one becomes available.
+      buyUrl: ""
+    };
+    const toast = document.getElementById("toast");
+    let toastTimer;
+    function showToast(message){toast.textContent=message;toast.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove("show"),2300)}
+    async function copyContract(){
+      try{
+        await navigator.clipboard.writeText(SITE_CONFIG.contractAddress);
+        showToast("Contract address copied!");
+      }catch(e){
+        const field=document.createElement("textarea");field.value=SITE_CONFIG.contractAddress;document.body.appendChild(field);field.select();
+        try{document.execCommand("copy");showToast("Contract address copied!")}catch(err){showToast("Copy unavailable — select the address manually.")}
+        field.remove();
+      }
+    }
+    document.querySelectorAll("[data-copy-ca]").forEach(btn=>btn.addEventListener("click",copyContract));
+    document.getElementById("contractAddress").textContent=SITE_CONFIG.contractAddress;
+    document.querySelectorAll('a[href="https://x.com/thumbsupdotfun"]').forEach(a=>a.href=SITE_CONFIG.xUrl);
+    const menuBtn=document.getElementById("menuBtn"), nav=document.getElementById("navlinks");
+    menuBtn.addEventListener("click",()=>{nav.classList.toggle("open");menuBtn.textContent=nav.classList.contains("open")?"✕":"☰"});
+    nav.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{nav.classList.remove("open");menuBtn.textContent="☰"}));
+    const lightbox=document.getElementById("lightbox"), lightboxImg=document.getElementById("lightboxImg");
+    document.querySelectorAll(".gallery-item").forEach(item=>item.addEventListener("click",()=>{const img=item.querySelector("img");lightboxImg.src=img.src;lightboxImg.alt=img.alt;lightbox.classList.add("open")}));
+    function closeLightbox(){lightbox.classList.remove("open");lightboxImg.src=""}
+    document.getElementById("closeLightbox").addEventListener("click",closeLightbox);
+    lightbox.addEventListener("click",e=>{if(e.target===lightbox)closeLightbox()});
+    document.addEventListener("keydown",e=>{if(e.key==="Escape")closeLightbox()});
+  </script>
+</body>
+</html>
